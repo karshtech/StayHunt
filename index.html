@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayHunt - Find Your Perfect Student Accommodation</title>
+    <meta name="description" content="Find affordable PGs, hostels and co-living spaces with StayHunt. Discover student accommodation, compare properties and find your perfect stay.">
+    <meta name="author" content="Harsh &amp; Komal">
+    <meta name="creator" content="Harsh &amp; Komal">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0B1220">
+
+    <link rel="icon" type="image/svg+xml" href="images/logo/icon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="images/logo/stayhunt-icon.png">
+    <link rel="apple-touch-icon" href="images/logo/stayhunt-icon.png">
+
+    <meta property="og:site_name" content="StayHunt">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="StayHunt - Find Your Perfect Student Accommodation">
+    <meta property="og:description" content="Find affordable PGs, hostels and co-living spaces with StayHunt. Discover student accommodation, compare properties and find your perfect stay.">
+    <meta property="og:image" content="images/hero/hero.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+<div id="navbar-mount"></div>
+
+<section class="hero-section hero-student-atmosphere d-flex align-items-center position-relative">
+    <div class="container hero-content-container">
+        <div class="row align-items-center">
+            <div class="col-12 col-lg-8 col-xl-7">
+
+                <div class="hero-handwritten-tagline mb-2">
+                    ✨ Feels just like home
+                </div>
+
+                <h1 class="hero-headline-dark mb-2">
+                    Find Your <span class="hero-accent-highlight">Home</span> Away From Home
+                </h1>
+
+                <div class="hero-subtitle-dark mb-3">
+                    Safe. Comfortable. Affordable.
+                </div>
+
+                <p class="hero-description-dark mb-4">
+                    Discover verified student accommodations, furnished PGs, and vibrant co-living spaces near premier universities across India with zero brokerage.
+                </p>
+
+                <div class="hero-search-glass mb-2">
+                    <form action="properties.html" method="GET" class="hero-search-form row g-2 align-items-center">
+
+                        <div class="col-12 col-sm-6 col-md-5">
+                            <div class="hero-search-field">
+                                <span class="hero-search-icon"><i class="bi bi-geo-alt-fill text-primary"></i></span>
+                                <div class="flex-grow-1">
+                                    <label for="hero-search-city" class="hero-search-label">Location</label>
+                                    <select name="city" id="hero-search-city" class="hero-search-select">
+                                        <option value="">All Cities (Anywhere)</option>
+                                        <option value="Lucknow">Lucknow</option>
+                                        <option value="Delhi">Delhi</option>
+                                        <option value="Noida">Noida</option>
+                                        <option value="Bangalore">Bangalore</option>
+                                        <option value="Pune">Pune</option>
+                                        <option value="Hyderabad">Hyderabad</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-none d-md-block col-md-auto p-0">
+                            <div class="hero-search-divider"></div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-md-4 flex-grow-1">
+                            <div class="hero-search-field">
+                                <span class="hero-search-icon"><i class="bi bi-houses-fill text-primary"></i></span>
+                                <div class="flex-grow-1">
+                                    <label for="hero-search-gender" class="hero-search-label">PG / Hostel Type</label>
+                                    <select name="gender" id="hero-search-gender" class="hero-search-select">
+                                        <option value="">All Types (Any)</option>
+                                        <option value="Female">Girls / Female PG</option>
+                                        <option value="Male">Boys / Male PG</option>
+                                        <option value="Unisex">Co-living / Unisex</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-auto">
+                            <button type="submit" class="btn btn-hero-search w-100 d-flex align-items-center justify-content-center gap-2">
+                                <i class="bi bi-search"></i> <span>Search</span>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="hero-popular-chips d-flex flex-wrap align-items-center gap-2 mb-4">
+                    <span class="hero-chips-title text-white-50 small"><i class="bi bi-fire text-warning me-1"></i> Popular:</span>
+                    <a href="properties.html?city=Lucknow" class="hero-chip">Lucknow</a>
+                    <a href="properties.html?city=Delhi" class="hero-chip">Delhi</a>
+                    <a href="properties.html?city=Bangalore" class="hero-chip">Bangalore</a>
+                    <a href="properties.html?gender=Female" class="hero-chip">Girls PG</a>
+                    <a href="properties.html?budget=8000" class="hero-chip">Budget &lt; ₹8k</a>
+                </div>
+
+                <div class="hero-benefits-list d-flex flex-wrap align-items-center gap-2 gap-md-3 pt-2">
+                    <div class="hero-benefit-tag">
+                        <i class="bi bi-shield-check text-success"></i>
+                        <span>Verified Listings</span>
+                    </div>
+                    <div class="hero-benefit-tag">
+                        <i class="bi bi-tag-fill text-warning"></i>
+                        <span>Affordable Options</span>
+                    </div>
+                    <div class="hero-benefit-tag">
+                        <i class="bi bi-geo-alt-fill text-danger"></i>
+                        <span>Prime Locations</span>
+                    </div>
+                    <div class="hero-benefit-tag">
+                        <i class="bi bi-mortarboard-fill text-primary"></i>
+                        <span>Student Friendly</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 section-featured section-pattern-subtle border-bottom">
+    <div class="container py-lg-2">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4">
+            <div>
+                <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-1 rounded-pill mb-2">Editor's Choice</span>
+                <h2 class="h3 fw-bold mb-1">Featured Student Accommodations</h2>
+                <p class="text-muted mb-0">Hand-picked top-rated student PGs with complete facilities.</p>
+            </div>
+            <a href="properties.html" id="browse-all-btn" class="btn btn-outline-primary btn-sm px-3 py-2 rounded-pill mt-3 mt-md-0 fw-semibold align-self-start align-self-md-auto">
+                Browse All 16 PGs <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        <div class="row g-4" id="featured-properties-container"></div>
+    </div>
+</section>
+
+<section class="py-5 section-steps border-bottom">
+    <div class="container py-lg-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-1 rounded-pill mb-2">Simple Process</span>
+            <h2 class="h3 fw-bold mb-2">How StayHunt Works</h2>
+            <p class="text-muted mb-0">Finding your ideal student accommodation takes only three simple steps.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <div class="feature-step-card">
+                    <div class="step-img-wrapper">
+                        <img src="images/steps/step-1-explore.jpg" alt="Explore Verified Student Accommodations" loading="lazy">
+                        <span class="step-badge">Step 01</span>
+                    </div>
+                    <h3 class="h5 fw-bold mb-2">Explore</h3>
+                    <p class="text-muted small mb-0">
+                        Search verified student PGs and co-living hostels across major university hubs, filtered by city and your preferred budget.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="feature-step-card">
+                    <div class="step-img-wrapper">
+                        <img src="images/steps/step-2-compare.jpg" alt="Compare Student Accommodations and Amenities" loading="lazy">
+                        <span class="step-badge">Step 02</span>
+                    </div>
+                    <h3 class="h5 fw-bold mb-2">Compare</h3>
+                    <p class="text-muted small mb-0">
+                        Examine photos, check room amenities (Wi-Fi, 3-time meals, AC, laundry), verified student ratings, and house rules.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="feature-step-card">
+                    <div class="step-img-wrapper">
+                        <img src="images/steps/step-3-choose.jpg" alt="Choose and Reserve Student Accommodations" loading="lazy">
+                        <span class="step-badge">Step 03</span>
+                    </div>
+                    <h3 class="h5 fw-bold mb-2">Choose</h3>
+                    <p class="text-muted small mb-0">
+                        Shortlist your favorite accommodations to your interested list and connect directly to reserve your room with zero brokerage.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 section-cities section-pattern-subtle border-bottom">
+    <div class="container py-lg-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-1 rounded-pill mb-2">Top Destinations</span>
+            <h2 class="h3 fw-bold mb-2">Popular Student Cities</h2>
+            <p class="text-muted mb-0">Explore verified accommodation hubs in India's leading educational centers.</p>
+        </div>
+
+        <div class="row g-3 g-md-4" id="cities-grid"></div>
+    </div>
+</section>
+
+<section class="py-5 section-testimonials border-bottom">
+    <div class="container py-lg-4">
+        <div class="text-center max-w-700 mx-auto mb-5">
+            <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-1 rounded-pill mb-2">Student Stories</span>
+            <h2 class="h3 fw-bold mb-2">Trusted by Students Across India</h2>
+            <p class="text-muted mb-0">Read genuine experiences from residents who found their ideal student accommodation on StayHunt.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-md-4">
+                <div class="testimonial-card">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="images/users/student-2.jpg" alt="Priya Sharma" class="testimonial-avatar">
+                        <div>
+                            <h3 class="h6 fw-bold text-dark mb-0">Priya Sharma</h3>
+                            <span class="badge bg-primary-subtle text-primary" style="font-size: 0.72rem;">Delhi University (South Campus)</span>
+                        </div>
+                    </div>
+                    <div class="text-warning mb-2 small">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <span class="text-dark fw-bold ms-1">5.0</span>
+                    </div>
+                    <p class="text-secondary small mb-0 leading-relaxed">
+                        "Found my PG in Satya Niketan within 2 days! Clean double-sharing room, hygienic 3-time meals, and friendly warden. Zero brokerage saved me huge money."
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="testimonial-card">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="images/users/student-3.jpg" alt="Rohan Verma" class="testimonial-avatar">
+                        <div>
+                            <h3 class="h6 fw-bold text-dark mb-0">Rohan Verma</h3>
+                            <span class="badge bg-primary-subtle text-primary" style="font-size: 0.72rem;">Tech Intern (Koramangala, BLR)</span>
+                        </div>
+                    </div>
+                    <div class="text-warning mb-2 small">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <span class="text-dark fw-bold ms-1">5.0</span>
+                    </div>
+                    <p class="text-secondary small mb-0 leading-relaxed">
+                        "StayHunt made relocating to Bangalore seamless. High-speed Wi-Fi for remote work, spacious study desk, and daily housekeeping made living super hassle-free."
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="testimonial-card">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img src="images/users/student-4.jpg" alt="Ananya Sen" class="testimonial-avatar">
+                        <div>
+                            <h3 class="h6 fw-bold text-dark mb-0">Ananya Sen</h3>
+                            <span class="badge bg-primary-subtle text-primary" style="font-size: 0.72rem;">Symbiosis University (Pune)</span>
+                        </div>
+                    </div>
+                    <div class="text-warning mb-2 small">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <span class="text-dark fw-bold ms-1">5.0</span>
+                    </div>
+                    <p class="text-secondary small mb-0 leading-relaxed">
+                        "Super secure girls residence in Viman Nagar with biometric entry and CCTV. The photo gallery on StayHunt matched the actual rooms 100%! Highly recommended."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 section-cta">
+    <div class="container py-lg-3">
+        <div class="cta-banner text-center">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-8">
+                    <div class="mb-3">
+                        <img src="images/logo/icon.svg" alt="StayHunt" width="52" height="52" class="rounded-4 shadow-sm stayhunt-auth-icon">
+                    </div>
+                    <span class="badge bg-white text-primary fw-bold px-3 py-1 rounded-pill mb-3">Get Started Today</span>
+                    <h2 class="display-6 fw-bold text-white mb-3">Ready to find your next home?</h2>
+                    <p class="text-white-50 fs-6 mb-4 max-w-600 mx-auto">
+                        Explore verified student accommodations with home-cooked food, high-speed Wi-Fi, and 24/7 security near your college.
+                    </p>
+                    <a href="properties.html" class="btn btn-light text-primary btn-lg px-4 py-3 rounded-pill fw-bold shadow-sm">
+                        <i class="bi bi-compass me-2"></i> Explore Properties Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="footer-mount"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script>
+// Load home page data when page opens
+document.addEventListener('DOMContentLoaded', function () {
+    StayHuntUI.renderNavbar('index.html');
+    StayHuntUI.renderFooter();
+
+    var params = StayHuntUI.getQueryParams();
+    if (params.get('logged_out') === '1') {
+        StayHuntUI.showToast('You have been logged out successfully.', 'info');
+    }
+
+    var approvedAll = StayHuntStore.getProperties({ status: 'approved' });
+    var browseBtn = document.getElementById('browse-all-btn');
+    if (browseBtn) {
+        browseBtn.innerHTML = 'Browse All ' + approvedAll.length + ' PGs <i class="bi bi-arrow-right ms-1"></i>';
+    }
+
+    // Show top 3 rated properties
+    var featured = StayHuntStore.getProperties({ status: 'approved', sort: 'rating_desc', limit: 3 });
+    var featuredContainer = document.getElementById('featured-properties-container');
+    if (featuredContainer) {
+        var featuredHtml = '';
+        for (var i = 0; i < featured.length; i++) {
+            featuredHtml += StayHuntUI.renderPropertyCard(featured[i]);
+        }
+        featuredContainer.innerHTML = featuredHtml;
+    }
+
+    // Show city cards with property counts
+    var counts = StayHuntStore.getCityCounts();
+    var citiesGrid = document.getElementById('cities-grid');
+    if (citiesGrid && window.STAYHUNT_SEED_DATA) {
+        var cities = window.STAYHUNT_SEED_DATA.citiesMeta;
+        var citiesHtml = '';
+        for (var j = 0; j < cities.length; j++) {
+            var city = cities[j];
+            var cnt = counts[city.name] || 0;
+            var stayLabel = cnt === 1 ? 'Stay' : 'Stays';
+            citiesHtml += '' +
+                '<div class="col-12 col-sm-6 col-lg-4">' +
+                    '<a href="properties.html?city=' + encodeURIComponent(city.name) + '" class="city-card">' +
+                        '<div class="city-card-img-wrapper">' +
+                            '<img src="' + city.image + '" alt="Student Accommodations in ' + StayHuntUI.escapeHtml(city.name) + '" loading="lazy">' +
+                            '<div class="city-card-overlay"></div>' +
+                        '</div>' +
+                        '<div class="city-card-content">' +
+                            '<span class="badge bg-white text-dark shadow-xs px-2 py-1 rounded-pill mb-2 fw-semibold city-count-badge">' +
+                                '<i class="bi bi-buildings-fill text-primary me-1"></i>' + cnt + ' ' + stayLabel +
+                            '</span>' +
+                            '<h3 class="city-card-title">' + StayHuntUI.escapeHtml(city.name) + '</h3>' +
+                            '<p class="city-card-localities mb-0"><i class="bi bi-geo-alt-fill me-1 text-danger"></i>' + StayHuntUI.escapeHtml(city.localities) + '</p>' +
+                        '</div>' +
+                    '</a>' +
+                '</div>';
+        }
+        citiesGrid.innerHTML = citiesHtml;
+    }
+});
+</script>
+</body>
+</html>

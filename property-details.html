@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Details - StayHunt</title>
+    <meta name="description" content="Explore verified student PG accommodation details, gallery, included amenities, and house rules on StayHunt.">
+    <meta name="author" content="Harsh &amp; Komal">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0B1220">
+    <link rel="icon" type="image/svg+xml" href="images/logo/icon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="images/logo/stayhunt-icon.png">
+    <link rel="apple-touch-icon" href="images/logo/stayhunt-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+<div id="navbar-mount"></div>
+
+<main class="py-5">
+    <div class="container" id="property-details-root"></div>
+</main>
+
+<div id="footer-mount"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script>
+function updateMainImage(cardElement, imageUrl) {
+    const mainImg = document.getElementById('mainPropertyImage');
+    if (mainImg) {
+        mainImg.src = imageUrl;
+    }
+    document.querySelectorAll('.gallery-thumbnail-card').forEach(card => card.classList.remove('active-thumb'));
+    if (cardElement) {
+        cardElement.classList.add('active-thumb');
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    StayHuntUI.renderNavbar('properties.html');
+    StayHuntUI.renderFooter();
+
+    const root = document.getElementById('property-details-root');
+    const params = StayHuntUI.getQueryParams();
+    const rawId = params.get('id');
+    const propertyId = rawId ? Number(rawId) : 1;
+
+    let errorMessage = null;
+    let property = null;
+
+    if (!Number.isInteger(propertyId) || propertyId <= 0) {
+        errorMessage = 'Invalid property request. Please select a valid student accommodation from our listings.';
+    } else {
+        property = StayHuntStore.getPropertyById(propertyId);
+        if (!property) {
+            errorMessage = 'The accommodation property you requested was not found. It may have been relocated or delisted.';
+        } else {
+            const currentUser = StayHuntStore.getCurrentUser();
+            const canPreview = (currentUser && currentUser.id === property.owner_id) || (currentUser && currentUser.role === 'admin');
+            if (property.status !== 'approved' && !canPreview) {
+                errorMessage = 'This accommodation is currently pending verification or not available in public listings.';
+                property = null;
+            }
+        }
+    }
+
+    if (errorMessage || !property) {
+        document.title = 'Property Not Found - StayHunt';
+        root.innerHTML = `
+            <div class="row justify-content-center py-5">
+                <div class="col-12 col-md-8 col-lg-6 text-center">
+                    <div class="card border-0 shadow-card p-4 p-md-5 rounded-4 bg-white">
+                        <div class="mb-4">
+                            <span class="d-inline-flex align-items-center justify-content-center bg-danger-subtle text-danger rounded-circle" style="width: 72px; height: 72px;">
+                                <i class="bi bi-exclamation-triangle-fill fs-2"></i>
+                            </span>
+                        </div>
+                        <h2 class="h4 fw-bold text-dark mb-2">Property Not Available</h2>
+                        <p class="text-muted mb-4">${StayHuntUI.escapeHtml(errorMessage)}</p>
+                        <div>
+                            <a href="properties.html" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">
+                                <i class="bi bi-arrow-left me-1"></i> Return to Property Listings
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        return;
+    }
+
+    document.title = `${property.name} - StayHunt`;
+
+    let genderClass = 'badge-gender-unisex';
+    if (property.gender === 'Female') genderClass = 'badge-gender-female';
+    else if (property.gender === 'Male') genderClass = 'badge-gender-male';
+
+    const ratingBadge = property.rating && Number(property.rating) > 0
+        ? `<span class="rating-pill"><i class="bi bi-star-fill text-warning"></i> ${Number(property.rating).toFixed(1)} Rating</span>`
+        : `<span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill"><i class="bi bi-stars text-warning me-1"></i> New Listing</span>`;
+
+    const galleryHtml = property.gallery.length > 0 ? `
+        <div class="card border-0 bg-white p-3 rounded-4 shadow-subtle mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <h6 class="fw-bold text-dark mb-0">
+                    <i class="bi bi-images text-primary me-2"></i>Photo Gallery (${property.gallery.length} views)
+                </h6>
+                <span class="text-muted small">Click any view to preview</span>
+            </div>
+            <div class="row g-2 pt-1" id="gallery-thumbnails">
+                ${property.gallery.map((img, idx) => `
+                    <div class="col-4 col-sm-3">
+                        <div class="gallery-thumbnail-card ${idx === 0 ? 'active-thumb' : ''}" onclick="updateMainImage(this, '${StayHuntUI.escapeHtml(img.image_url)}');">
+                            <img src="${StayHuntUI.escapeHtml(img.image_url)}" alt="${StayHuntUI.escapeHtml(img.caption)}" title="${StayHuntUI.escapeHtml(img.caption)}" loading="lazy" onerror="this.onerror=null; this.src='images/properties/property-01-main.jpg';">
+                        </div>
+                        <p class="text-muted text-truncate text-center mb-0 mt-1" style="font-size: 0.72rem;">${StayHuntUI.escapeHtml(img.caption)}</p>
+                    </div>
+                `).join('')}
+            </div>
+        </div>` : '';
+
+    const amenitiesHtml = property.amenities.length === 0
+        ? `<p class="text-muted small">Standard basic accommodation amenities apply.</p>`
+        : `<div class="row g-3">
+            ${property.amenities.map(am => `
+                <div class="col-12 col-sm-6">
+                    <div class="amenity-feature-box">
+                        <div class="amenity-icon-circle"><i class="bi ${StayHuntUI.escapeHtml(am.icon)}"></i></div>
+                        <div>
+                            <h4 class="fs-6 fw-semibold text-dark mb-0">${StayHuntUI.escapeHtml(am.name)}</h4>
+                            <span class="text-success small fw-medium"><i class="bi bi-check2"></i> Available 24/7</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('')}
+        </div>`;
+
+    const similarProperties = StayHuntStore.getProperties({
+        status: 'approved',
+        city: property.city,
+        excludeId: property.id,
+        sort: 'rating_desc',
+        limit: 3
+    });
+
+    const similarHtml = similarProperties.length > 0 ? `
+        <div class="mt-5 pt-4 border-top">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <span class="badge bg-primary-subtle text-primary fw-semibold px-3 py-1 rounded-pill mb-2">Nearby Stays</span>
+                    <h2 class="h4 fw-bold text-dark mb-0">Similar Accommodations in ${StayHuntUI.escapeHtml(property.city)}</h2>
+                </div>
+                <a href="properties.html?city=${encodeURIComponent(property.city)}" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+                    View All in ${StayHuntUI.escapeHtml(property.city)} <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+            <div class="row g-4">
+                ${similarProperties.map(p => StayHuntUI.renderPropertyCard(p)).join('')}
+            </div>
+        </div>` : '';
+
+    root.innerHTML = `
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb small">
+                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item"><a href="properties.html" class="text-decoration-none">Properties</a></li>
+                <li class="breadcrumb-item"><a href="properties.html?city=${encodeURIComponent(property.city)}" class="text-decoration-none">${StayHuntUI.escapeHtml(property.city)}</a></li>
+                <li class="breadcrumb-item active text-truncate" aria-current="page" style="max-width: 250px;">${StayHuntUI.escapeHtml(property.name)}</li>
+            </ol>
+        </nav>
+
+        <div class="row align-items-start mb-4">
+            <div class="col-12 col-lg-8">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span class="badge ${genderClass} px-3 py-1 rounded-pill fs-7">
+                        <i class="bi bi-person-fill me-1"></i>${StayHuntUI.escapeHtml(property.gender)} PG
+                    </span>
+                    ${ratingBadge}
+                    <span class="badge bg-light text-secondary border px-3 py-1 rounded-pill">
+                        <i class="bi bi-patch-check-fill text-primary me-1"></i> Verified Student Stay
+                    </span>
+                </div>
+                <h1 class="h2 fw-bold text-dark mb-1">${StayHuntUI.escapeHtml(property.name)}</h1>
+                <p class="text-muted mb-0">
+                    <i class="bi bi-geo-alt-fill text-danger me-1"></i> ${StayHuntUI.escapeHtml(property.address)}
+                </p>
+            </div>
+            <div class="col-12 col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <a href="properties.html" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Listings
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-12 col-lg-8">
+                <div class="details-hero-img-wrapper mb-3">
+                    <img id="mainPropertyImage" src="${StayHuntUI.escapeHtml(property.image)}" alt="${StayHuntUI.escapeHtml(property.name)}" onerror="this.onerror=null; this.src='images/properties/property-01-main.jpg';">
+                </div>
+
+                ${galleryHtml}
+
+                <div class="card border-0 bg-white p-4 rounded-4 shadow-subtle mb-4">
+                    <h3 class="h5 fw-bold text-dark mb-3">About this accommodation</h3>
+                    <p class="text-secondary leading-relaxed mb-0">${StayHuntUI.escapeHtml(property.description).replace(/\n/g, '<br>')}</p>
+                </div>
+
+                <div class="card border-0 bg-white p-4 rounded-4 shadow-subtle mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="h5 fw-bold text-dark mb-0">Included Amenities</h3>
+                        <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-1 fw-semibold">
+                            ${property.amenities.length} Amenities
+                        </span>
+                    </div>
+                    <p class="text-muted small mb-4">
+                        All amenities are included in the monthly rent without additional or hidden charges.
+                    </p>
+                    ${amenitiesHtml}
+                </div>
+
+                <div class="card border-0 bg-white p-4 rounded-4 shadow-subtle mb-4">
+                    <h3 class="h5 fw-bold text-dark mb-3">House Rules &amp; Resident Guidelines</h3>
+                    <div class="row g-3 text-secondary small">
+                        <div class="col-12 col-sm-6 d-flex align-items-start gap-2">
+                            <i class="bi bi-clock-history text-primary fs-5"></i>
+                            <div><strong>Gate Closing Hours</strong><br>10:30 PM (Extensions available with prior warden notification)</div>
+                        </div>
+                        <div class="col-12 col-sm-6 d-flex align-items-start gap-2">
+                            <i class="bi bi-shield-check text-primary fs-5"></i>
+                            <div><strong>Visitor Guidelines</strong><br>Family and friends permitted in common lounge until 8:00 PM</div>
+                        </div>
+                        <div class="col-12 col-sm-6 d-flex align-items-start gap-2">
+                            <i class="bi bi-cup-hot text-primary fs-5"></i>
+                            <div><strong>Meal Timings</strong><br>Breakfast: 7:30–9:30 AM | Dinner: 8:00–10:00 PM</div>
+                        </div>
+                        <div class="col-12 col-sm-6 d-flex align-items-start gap-2">
+                            <i class="bi bi-calendar-check text-primary fs-5"></i>
+                            <div><strong>Notice Period</strong><br>30 days standard notice period before vacating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-4">
+                <div class="booking-card p-4">
+                    <div class="mb-3">
+                        <span class="text-muted small d-block">Monthly Rent per bed</span>
+                        <div class="d-flex align-items-baseline gap-1">
+                            <span class="display-6 fw-bold text-dark">₹${StayHuntUI.formatCurrency(property.price)}</span>
+                            <span class="text-muted fw-semibold">/ month</span>
+                        </div>
+                        <div class="text-success small fw-medium mt-1">
+                            <i class="bi bi-shield-fill-check me-1"></i> No Brokerage • Direct Student Booking
+                        </div>
+                    </div>
+
+                    <hr class="text-muted opacity-25 my-3">
+
+                    <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary mb-4">
+                        <li class="d-flex justify-content-between">
+                            <span class="text-muted">Accommodation For:</span>
+                            <span class="fw-semibold text-dark">${StayHuntUI.escapeHtml(property.gender)} Students</span>
+                        </li>
+                        <li class="d-flex justify-content-between">
+                            <span class="text-muted">City / Locality:</span>
+                            <span class="fw-semibold text-dark">${StayHuntUI.escapeHtml(property.city)}</span>
+                        </li>
+                        <li class="d-flex justify-content-between">
+                            <span class="text-muted">Security Deposit:</span>
+                            <span class="fw-semibold text-dark">1 Month Rent (Refundable)</span>
+                        </li>
+                        <li class="d-flex justify-content-between">
+                            <span class="text-muted">Lock-in Period:</span>
+                            <span class="fw-semibold text-dark">3 Months</span>
+                        </li>
+                    </ul>
+
+                    <div class="d-grid gap-2">
+                        <button type="button"
+                                class="btn ${property.is_interested ? 'btn-danger' : 'btn-outline-danger'} py-2 rounded-pill fw-semibold d-flex align-items-center justify-content-center gap-2 btn-interest"
+                                id="btn-details-interest"
+                                data-property-id="${property.id}"
+                                data-interested="${property.is_interested ? 'true' : 'false'}">
+                            <i class="bi ${property.is_interested ? 'bi-heart-fill' : 'bi-heart'}"></i>
+                            <span class="btn-text">${property.is_interested ? 'Shortlisted in Your List' : 'Add to Interested List'}</span>
+                        </button>
+                        <a href="properties.html" class="btn btn-primary py-2 rounded-pill fw-semibold">
+                            <i class="bi bi-compass me-1"></i> Browse More PGs
+                        </a>
+                    </div>
+
+                    <div class="mt-4 p-3 bg-light rounded-3 text-center border">
+                        <i class="bi bi-headset fs-3 text-primary mb-1 d-block"></i>
+                        <span class="small fw-bold text-dark d-block">Need help or a campus visit?</span>
+                        <span class="text-muted small">StayHunt Student Assistance available 9 AM – 8 PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        ${similarHtml}
+    `;
+});
+</script>
+</body>
+</html>

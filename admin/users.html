@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users Directory - StayHunt Admin</title>
+    <meta name="theme-color" content="#0B1220">
+    <link rel="icon" type="image/svg+xml" href="../images/logo/icon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="../images/logo/stayhunt-icon.png">
+    <link rel="apple-touch-icon" href="../images/logo/stayhunt-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+<div id="admin-navbar-mount"></div>
+
+<main class="py-4 flex-grow-1">
+    <div class="container-fluid px-lg-4">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 pb-2 border-bottom">
+            <div>
+                <h1 class="h3 fw-bold text-dark mb-1">Registered Users Directory</h1>
+                <p class="text-muted small mb-0">View all student and administrator accounts on StayHunt</p>
+            </div>
+            <div class="d-flex gap-2">
+                <span class="badge bg-white text-dark border px-3 py-2 rounded-pill fs-7 shadow-xs" id="total-users-pill">
+                    <i class="bi bi-people me-1 text-primary"></i> Total Registered: 0
+                </span>
+            </div>
+        </div>
+
+        <div id="users-alert" class="alert alert-dismissible fade show rounded-3 py-2 px-3 mb-4 small d-none align-items-center gap-2 shadow-xs" role="alert">
+            <i id="users-alert-icon" class="bi bi-check-circle-fill fs-5"></i>
+            <div id="users-alert-text"></div>
+            <button type="button" class="btn-close ms-auto" onclick="document.getElementById('users-alert').classList.add('d-none')" aria-label="Close"></button>
+        </div>
+
+        <div class="row g-3 mb-4 align-items-center">
+            <div class="col-12 col-md-6">
+                <div class="d-flex flex-wrap gap-2" id="role-filter-tabs"></div>
+            </div>
+            <div class="col-12 col-md-6 text-md-end">
+                <form id="user-search-form" class="d-flex justify-content-md-end gap-2">
+                    <div class="input-group" style="max-width: 320px;">
+                        <span class="input-group-text bg-white border-end-0 text-muted">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" id="user-search-input" name="q" class="form-control border-start-0 ps-0 form-control-sm" placeholder="Search by name, email, phone...">
+                        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+                    </div>
+                    <button type="button" id="clear-user-search" class="btn btn-light border btn-sm d-none" title="Clear search">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-4 bg-white overflow-hidden">
+            <div class="card-body p-0" id="users-table-wrap"></div>
+        </div>
+
+    </div>
+</main>
+
+<div class="modal fade" id="deleteUserModal" tabindex="-1" aria-labelledby="deleteUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+            <div class="modal-header border-0 pb-0 pt-4 px-4">
+                <h5 class="modal-title fw-bold text-danger d-flex align-items-center gap-2" id="deleteUserModalLabel">
+                    <i class="bi bi-exclamation-triangle-fill fs-4 text-danger"></i> Confirm User Deletion
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="delete-user-form">
+                <div class="modal-body py-3 px-4">
+                    <p class="text-dark mb-3">
+                        Are you sure you want to permanently delete user account <strong id="deleteUserName" class="text-dark"></strong> (<span id="deleteUserEmail" class="text-muted"></span>)?
+                    </p>
+                    <div class="alert alert-danger-subtle border border-danger-subtle rounded-3 p-3 small mb-0">
+                        <div class="fw-bold mb-1"><i class="bi bi-info-circle-fill me-1"></i> Permanent Deletion Policy:</div>
+                        <div>This action will permanently remove this user account, their <strong id="deleteUserPropsCount">0</strong> submitted accommodations, and <strong id="deleteUserShortlistCount">0</strong> shortlisted accommodations from the platform. This action cannot be undone.</div>
+                    </div>
+                    <input type="hidden" id="deleteUserId" value="">
+                </div>
+                <div class="modal-footer border-0 pt-2 pb-4 px-4">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger rounded-pill px-4 fw-semibold shadow-xs">
+                        <i class="bi bi-trash3-fill me-1"></i> Delete User Account
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/store.js"></script>
+<script src="../js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const currentUser = StayHuntStore.getCurrentUser();
+    if (!currentUser || currentUser.role !== 'admin') {
+        window.location.href = '../login.html?error=admin_required';
+        return;
+    }
+
+    StayHuntUI.renderAdminNavbar('users.html');
+
+    let roleFilter = 'all';
+    let searchQuery = '';
+
+    const searchInput = document.getElementById('user-search-input');
+    const clearBtn = document.getElementById('clear-user-search');
+
+    function showUsersAlert(htmlMessage, type = 'success') {
+        const box = document.getElementById('users-alert');
+        const icon = document.getElementById('users-alert-icon');
+        box.classList.remove('alert-success', 'alert-danger', 'd-none');
+        box.classList.add(type === 'success' ? 'alert-success' : 'alert-danger', 'd-flex');
+        icon.className = type === 'success' ? 'bi bi-check-circle-fill text-success fs-5' : 'bi bi-exclamation-octagon-fill text-danger fs-5';
+        document.getElementById('users-alert-text').innerHTML = htmlMessage;
+    }
+
+    function renderUsers() {
+        const stats = StayHuntStore.getStats();
+        const users = StayHuntStore.getUsers({ role: roleFilter, query: searchQuery });
+
+        document.getElementById('total-users-pill').innerHTML = `<i class="bi bi-people me-1 text-primary"></i> Total Registered: ${stats.usersCount}`;
+        clearBtn.classList.toggle('d-none', !searchQuery);
+
+        document.getElementById('role-filter-tabs').innerHTML = `
+            <button type="button" data-role-filter="all" class="btn btn-sm rounded-pill px-3 ${roleFilter === 'all' ? 'btn-dark fw-bold' : 'btn-white border text-dark'}">
+                All Users (${stats.usersCount})
+            </button>
+            <button type="button" data-role-filter="user" class="btn btn-sm rounded-pill px-3 ${roleFilter === 'user' ? 'btn-primary fw-bold' : 'btn-white border text-dark'}">
+                <i class="bi bi-mortarboard me-1"></i> Students (${stats.studentCount})
+            </button>
+            <button type="button" data-role-filter="admin" class="btn btn-sm rounded-pill px-3 ${roleFilter === 'admin' ? 'btn-danger fw-bold' : 'btn-white border text-dark'}">
+                <i class="bi bi-shield-lock me-1"></i> Admins (${stats.adminCount})
+            </button>`;
+
+        const wrap = document.getElementById('users-table-wrap');
+        if (users.length === 0) {
+            wrap.innerHTML = `
+                <div class="text-center py-5 px-4">
+                    <i class="bi bi-person-x text-muted fs-1 d-block mb-2"></i>
+                    <h3 class="h5 fw-bold text-dark mb-1">No users found</h3>
+                    <p class="text-muted small mb-0">Try changing your search keywords or filter settings.</p>
+                </div>`;
+            return;
+        }
+
+        wrap.innerHTML = `
+            <div class="table-responsive">
+                <table class="table align-middle table-hover mb-0">
+                    <thead class="table-light text-muted small text-uppercase">
+                        <tr>
+                            <th class="ps-4">User ID</th>
+                            <th>Full Name</th>
+                            <th>Email Address</th>
+                            <th>Phone Number</th>
+                            <th>Role</th>
+                            <th>Properties Listed</th>
+                            <th>Shortlisted Stays</th>
+                            <th>Registration Date</th>
+                            <th class="text-end pe-4">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${users.map(u => {
+                            const roleBadge = u.role === 'admin'
+                                ? `<span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 rounded-pill"><i class="bi bi-shield-lock me-1"></i> Administrator</span>`
+                                : `<span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 rounded-pill"><i class="bi bi-mortarboard me-1"></i> Student</span>`;
+
+                            const actionCell = (u.role === 'user' && u.id !== currentUser.id)
+                                ? `<button type="button"
+                                           class="btn btn-outline-danger btn-sm rounded-pill px-3 d-inline-flex align-items-center gap-1 shadow-xs btn-delete-user"
+                                           data-bs-toggle="modal"
+                                           data-bs-target="#deleteUserModal"
+                                           data-user-id="${u.id}"
+                                           data-user-name="${StayHuntUI.escapeHtml(u.name)}"
+                                           data-user-email="${StayHuntUI.escapeHtml(u.email)}"
+                                           data-user-props="${u.properties_count}"
+                                           data-user-shortlists="${u.shortlist_count}"
+                                           title="Delete user account and associated records">
+                                       <i class="bi bi-trash3"></i> Delete
+                                   </button>`
+                                : `<span class="badge bg-light text-muted border px-2 py-1 rounded-pill small"><i class="bi bi-shield-check text-secondary me-1"></i>Protected</span>`;
+
+                            return `
+                            <tr>
+                                <td class="ps-4 font-monospace text-secondary fw-semibold">#${u.id}</td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="d-inline-flex align-items-center justify-content-center ${u.role === 'admin' ? 'bg-danger text-white' : 'bg-primary-subtle text-primary'} rounded-circle fw-bold" style="width: 32px; height: 32px; font-size: 13px;">
+                                            ${StayHuntUI.escapeHtml(u.name.charAt(0).toUpperCase())}
+                                        </span>
+                                        <span class="fw-bold text-dark">${StayHuntUI.escapeHtml(u.name)}</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <a href="mailto:${StayHuntUI.escapeHtml(u.email)}" class="text-decoration-none text-secondary">
+                                        <i class="bi bi-envelope me-1 text-muted"></i>${StayHuntUI.escapeHtml(u.email)}
+                                    </a>
+                                </td>
+                                <td class="small"><i class="bi bi-telephone me-1 text-muted"></i>+91 ${StayHuntUI.escapeHtml(u.phone)}</td>
+                                <td>${roleBadge}</td>
+                                <td><span class="badge bg-light text-dark border px-2 py-1 rounded-pill">${u.properties_count} listed</span></td>
+                                <td><span class="badge bg-light text-danger border px-2 py-1 rounded-pill"><i class="bi bi-heart me-1"></i>${u.shortlist_count}</span></td>
+                                <td class="small text-muted">${StayHuntUI.formatDate(u.created_at)}</td>
+                                <td class="text-end pe-4">${actionCell}</td>
+                            </tr>`;
+                        }).join('')}
+                    </tbody>
+                </table>
+            </div>`;
+    }
+
+    document.addEventListener('click', (e) => {
+        const roleBtn = e.target.closest('[data-role-filter]');
+        if (roleBtn) {
+            roleFilter = roleBtn.getAttribute('data-role-filter');
+            renderUsers();
+        }
+    });
+
+    document.getElementById('user-search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        searchQuery = searchInput.value.trim();
+        renderUsers();
+    });
+
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        renderUsers();
+    });
+
+    const deleteUserModal = document.getElementById('deleteUserModal');
+    deleteUserModal.addEventListener('show.bs.modal', (event) => {
+        const button = event.relatedTarget;
+        if (!button) return;
+        document.getElementById('deleteUserId').value = button.getAttribute('data-user-id');
+        document.getElementById('deleteUserName').textContent = button.getAttribute('data-user-name');
+        document.getElementById('deleteUserEmail').textContent = button.getAttribute('data-user-email');
+        document.getElementById('deleteUserPropsCount').textContent = button.getAttribute('data-user-props') || '0';
+        document.getElementById('deleteUserShortlistCount').textContent = button.getAttribute('data-user-shortlists') || '0';
+    });
+
+    document.getElementById('delete-user-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const uid = Number(document.getElementById('deleteUserId').value);
+        const res = StayHuntStore.deleteUser(uid);
+        const modalInstance = bootstrap.Modal.getInstance(deleteUserModal);
+        if (modalInstance) modalInstance.hide();
+
+        if (res.success) {
+            showUsersAlert(`User account <strong>"${StayHuntUI.escapeHtml(res.name)}"</strong> and associated records were permanently deleted.`, 'success');
+            renderUsers();
+        } else {
+            showUsersAlert('Unable to delete user account due to permission or validation rules.', 'danger');
+        }
+    });
+
+    renderUsers();
+});
+</script>
+</body>
+</html>

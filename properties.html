@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse PGs &amp; Student Accommodation - StayHunt</title>
+    <meta name="description" content="Browse PGs, hostels and co-living spaces on StayHunt. Filter student accommodation by location, price, amenities and more.">
+    <meta name="author" content="Harsh &amp; Komal">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0B1220">
+    <link rel="icon" type="image/svg+xml" href="images/logo/icon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="images/logo/stayhunt-icon.png">
+    <link rel="apple-touch-icon" href="images/logo/stayhunt-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+<div id="navbar-mount"></div>
+
+<main class="py-5">
+    <div class="container">
+
+        <div class="row mb-4 align-items-center">
+            <div class="col-12 col-md-8">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-2 small">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Properties</li>
+                    </ol>
+                </nav>
+                <h1 class="h2 fw-bold text-dark mb-1">Find Your Perfect Stay</h1>
+                <p class="text-muted mb-0">
+                    Browse fully verified student PG rooms, hostels, and co-living spaces with transparent pricing.
+                </p>
+            </div>
+            <div class="col-12 col-md-4 text-md-end mt-3 mt-md-0">
+                <span class="badge bg-white text-primary border shadow-xs px-3 py-2 rounded-pill fs-7 fw-semibold" id="properties-count-badge">
+                    <i class="bi bi-buildings me-1"></i> Showing 0 Stays
+                </span>
+            </div>
+        </div>
+
+        <div class="filter-card mb-4" id="filter-section">
+            <form action="properties.html" method="GET" class="row g-3 align-items-end" id="filter-form">
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="filter-city" class="form-label small fw-bold text-muted mb-1 d-flex align-items-center">
+                        <i class="bi bi-geo-alt text-primary me-1"></i> City
+                    </label>
+                    <select name="city" id="filter-city" class="form-select rounded-3">
+                        <option value="">All Cities</option>
+                        <option value="Lucknow">Lucknow</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Noida">Noida</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="filter-budget" class="form-label small fw-bold text-muted mb-1 d-flex align-items-center">
+                        <i class="bi bi-currency-rupee text-primary me-1"></i> Max Budget
+                    </label>
+                    <select name="budget" id="filter-budget" class="form-select rounded-3">
+                        <option value="">Any Budget</option>
+                        <option value="7000">Up to ₹7,000</option>
+                        <option value="8000">Up to ₹8,000</option>
+                        <option value="8500">Up to ₹8,500</option>
+                        <option value="10000">Up to ₹10,000</option>
+                        <option value="12500">Up to ₹12,500</option>
+                        <option value="15000">Up to ₹15,000</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <label for="filter-gender" class="form-label small fw-bold text-muted mb-1 d-flex align-items-center">
+                        <i class="bi bi-people text-primary me-1"></i> Accommodation Type
+                    </label>
+                    <select name="gender" id="filter-gender" class="form-select rounded-3">
+                        <option value="">All (Male / Female / Unisex)</option>
+                        <option value="Female">Girls Only</option>
+                        <option value="Male">Boys Only</option>
+                        <option value="Unisex">Co-Living / Unisex</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-grow-1 rounded-3 fw-semibold py-2" id="btn-apply-filters">
+                        <i class="bi bi-funnel-fill me-1"></i> Apply Filters
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary rounded-3 py-2 px-3" id="btn-clear-filters" title="Reset Filters">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <div id="active-filters-bar" class="d-none">
+            <div class="alert alert-light border d-flex justify-content-between align-items-center mb-4 py-2 px-3 rounded-3 shadow-xs">
+                <span class="small text-muted" id="active-filters-text"></span>
+                <button type="button" class="btn btn-sm btn-link text-decoration-none text-danger py-0" id="btn-reset-bar">Reset All</button>
+            </div>
+        </div>
+
+        <div class="row g-4" id="properties-container" data-container="properties"></div>
+
+    </div>
+</main>
+
+<div id="footer-mount"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    StayHuntUI.renderNavbar('properties.html');
+    StayHuntUI.renderFooter();
+
+    const citySelect = document.getElementById('filter-city');
+    const budgetSelect = document.getElementById('filter-budget');
+    const genderSelect = document.getElementById('filter-gender');
+    const filterForm = document.getElementById('filter-form');
+    const container = document.getElementById('properties-container');
+    const countBadge = document.getElementById('properties-count-badge');
+    const activeFiltersBar = document.getElementById('active-filters-bar');
+    const activeFiltersText = document.getElementById('active-filters-text');
+
+    const params = StayHuntUI.getQueryParams();
+    if (params.get('city')) citySelect.value = params.get('city');
+    if (params.get('budget')) budgetSelect.value = params.get('budget');
+    if (params.get('gender')) genderSelect.value = params.get('gender');
+    if (params.get('registered') === '1') {
+        StayHuntUI.showToast('Welcome to StayHunt! Your student account is ready.', 'success');
+    }
+
+    function updateActiveFiltersBar(city, budget, gender) {
+        const isFiltered = Boolean(city || budget || gender);
+        if (!isFiltered) {
+            activeFiltersBar.classList.add('d-none');
+            return;
+        }
+        activeFiltersBar.classList.remove('d-none');
+        const parts = [];
+        if (city) parts.push(`in <strong>${StayHuntUI.escapeHtml(city)}</strong>`);
+        if (budget) parts.push(`under <strong>₹${StayHuntUI.formatCurrency(budget)}</strong>`);
+        if (gender) parts.push(`for <strong>${StayHuntUI.escapeHtml(gender)}</strong>`);
+        activeFiltersText.innerHTML = `<i class="bi bi-filter text-primary me-1"></i> Filtering results ${parts.join(' ')}`;
+    }
+
+    function renderList(updateUrl = true) {
+        const city = citySelect.value.trim();
+        const budget = budgetSelect.value.trim();
+        const gender = genderSelect.value.trim();
+
+        const properties = StayHuntStore.getProperties({
+            status: 'approved',
+            city,
+            budget,
+            gender
+        });
+
+        countBadge.innerHTML = `<i class="bi bi-buildings me-1"></i> Showing ${properties.length} ${properties.length === 1 ? 'Stay' : 'Stays'}`;
+        updateActiveFiltersBar(city, budget, gender);
+
+        if (updateUrl) {
+            const nextParams = new URLSearchParams();
+            if (city) nextParams.set('city', city);
+            if (budget) nextParams.set('budget', budget);
+            if (gender) nextParams.set('gender', gender);
+            const nextUrl = window.location.pathname + (nextParams.toString() ? `?${nextParams.toString()}` : '');
+            window.history.replaceState(null, '', nextUrl);
+        }
+
+        if (properties.length === 0) {
+            container.innerHTML =
+                '<div class="col-12 text-center py-5 bg-white rounded-4 shadow-subtle border p-5">' +
+                    '<div class="mb-3">' +
+                        '<span class="d-inline-flex align-items-center justify-content-center bg-light text-muted rounded-circle" style="width: 72px; height: 72px;">' +
+                            '<i class="bi bi-building-slash fs-2"></i>' +
+                        '</span>' +
+                    '</div>' +
+                    '<h3 class="h4 fw-bold text-dark">No properties found</h3>' +
+                    '<p class="text-muted mb-4 max-w-500 mx-auto">We couldn\'t find any accommodation matching your exact criteria. Try changing your filters to find more accommodation options.</p>' +
+                    '<button type="button" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold" id="empty-reset-btn">' +
+                        '<i class="bi bi-arrow-clockwise me-1"></i> Clear Filters' +
+                    '</button>' +
+                '</div>';
+            var emptyResetBtn = document.getElementById('empty-reset-btn');
+            if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetFilters);
+        } else {
+            var cardsHtml = '';
+            for (var i = 0; i < properties.length; i++) {
+                cardsHtml += StayHuntUI.renderPropertyCard(properties[i]);
+            }
+            container.innerHTML = cardsHtml;
+        }
+    }
+
+    function resetFilters() {
+        citySelect.value = '';
+        budgetSelect.value = '';
+        genderSelect.value = '';
+        renderList(true);
+        StayHuntUI.showToast('Filters cleared. Showing all accommodations.', 'info');
+    }
+
+    window.resetFilters = resetFilters;
+
+    filterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        renderList(true);
+    });
+
+    [citySelect, budgetSelect, genderSelect].forEach(sel => {
+        sel.addEventListener('change', () => renderList(true));
+    });
+
+    document.getElementById('btn-clear-filters').addEventListener('click', resetFilters);
+    document.getElementById('btn-reset-bar').addEventListener('click', resetFilters);
+
+    renderList(false);
+});
+</script>
+</body>
+</html>
